@@ -1,0 +1,41 @@
+
+services:
+
+  mongo-item:
+    image: mongo
+
+  mongo-order:
+    image: mongo
+
+  mongo-payment:
+    image: mongo
+
+  item-service:
+    build: ./item-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongo-item
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mongo-order
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - mongo-payment
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - item-service
+      - order-service
+      - payment-service
